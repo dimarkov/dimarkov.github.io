@@ -2,7 +2,7 @@
   name: bllarse
   description: Fitting Bayesian last layers ('heads') with sparse priors on top of
     deep-network embeddings, and pruning their parameters via Bayesian model reduction.
-  stars: 1
+  stars: 2
   language: Python
   last_commit: '2026-07-30'
   pinned: false
@@ -18,7 +18,7 @@
   name: aibandits
   description: Active-inference dynamic multi-armed bandits. Companion to "An empirical
     evaluation of active inference in multi-armed bandits" (Neural Networks, 2021).
-  stars: 20
+  stars: 21
   language: Jupyter Notebook
   last_commit: '2025-06-25'
   pinned: true
@@ -32,7 +32,7 @@
 - repo: dimarkov/bmr4pml
   name: bmr4pml
   description: Bayesian model reduction for probabilistic machine learning.
-  stars: 11
+  stars: 12
   language: Jupyter Notebook
   last_commit: '2025-07-03'
   pinned: true
