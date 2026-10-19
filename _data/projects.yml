@@ -2,9 +2,9 @@
   name: bllarse
   description: Fitting Bayesian last layers ('heads') with sparse priors on top of
     deep-network embeddings, and pruning their parameters via Bayesian model reduction.
-  stars: 2
+  stars: 3
   language: Python
-  last_commit: '2026-07-30'
+  last_commit: '2026-10-16'
   pinned: false
 - repo: dimarkov/sppcax
   name: sppcax
