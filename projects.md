@@ -12,7 +12,7 @@ description: "Open-source projects: active-inference bandits, probabilistic infe
   <li class="proj">
     <p>
       <span class="proj-name">{{ p.name }}/</span>
-      <span class="proj-meta">{{ p.stars }}★ · {{ p.language }} · last commit {{ p.last_commit }}</span>
+      <span class="proj-meta">{{ p.stars }}★{% if p.language and p.language != "" %} · {{ p.language }}{% endif %}{% if p.last_commit and p.last_commit != "" %} · last commit {{ p.last_commit }}{% endif %}</span>
     </p>
     <p class="proj-desc">{{ p.description }}</p>
     <p class="pub-links">

@@ -11,6 +11,7 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: checkout
         uses: actions/checkout@v6
@@ -19,6 +20,9 @@ jobs:
         uses: astral-sh/setup-uv@v8.1.0   # pinned: v8+ ships immutable tags only
         with:
           enable-cache: false             # deps are inline (PEP 723), nothing to cache
+
+      - name: run sync tests
+        run: uv run .github/scripts/test_sync_stars.py
 
       - name: refresh star counts
         env:

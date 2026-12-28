@@ -4,7 +4,7 @@
 # ///
 """
 Refresh star/language/last-commit fields in _data/projects.yml from
-the GitHub REST API. Manual fields (repo, name, description, pinned)
+the GitHub REST API. Manual fields (repo, name, description)
 are left untouched.
 
 Invoked by .github/workflows/sync-stars.yml as:
@@ -32,26 +32,29 @@ def fetch_repo(repo: str, token: str) -> dict:
             "User-Agent": "dimarkov.github.io-sync-stars",
         },
     )
-    with urlopen(req) as response:
+    with urlopen(req, timeout=15) as response:
         return json.loads(response.read())
 
 
-def update_projects(path: str, token: str) -> None:
-    """Read projects YAML, refresh star fields, write back."""
+def update_projects(path: str, token: str) -> int:
+    """Read projects YAML, refresh star fields, write back. Returns error count."""
     with open(path, encoding="utf-8") as f:
         projects = yaml.safe_load(f) or []
 
+    errors = 0
     for p in projects:
         repo = p.get("repo")
         if not repo:
             print(f"[skip] no repo field on entry: {p!r}", file=sys.stderr)
+            errors += 1
             continue
         try:
             data = fetch_repo(repo, token)
         except Exception as exc:
             print(f"[error] {repo}: {exc}", file=sys.stderr)
+            errors += 1
             continue
-        p["stars"] = int(data.get("stargazers_count", 0))
+        p["stars"] = int(data.get("stargazers_count") or 0)
         p["language"] = data.get("language") or ""
         # pushed_at = "2026-05-20T12:00:00Z" -> "2026-05-20"
         pushed = data.get("pushed_at", "")
@@ -60,6 +63,7 @@ def update_projects(path: str, token: str) -> None:
 
     with open(path, "w", encoding="utf-8") as f:
         yaml.safe_dump(projects, f, sort_keys=False, allow_unicode=True, default_flow_style=False)
+    return errors
 
 
 if __name__ == "__main__":
@@ -67,4 +71,5 @@ if __name__ == "__main__":
     if not token:
         print("GH_TOKEN env var is required", file=sys.stderr)
         sys.exit(1)
-    update_projects("_data/projects.yml", token)
+    if update_projects("_data/projects.yml", token):
+        sys.exit(1)

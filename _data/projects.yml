@@ -5,7 +5,6 @@
   stars: 3
   language: Python
   last_commit: '2026-10-16'
-  pinned: false
 - repo: dimarkov/sppcax
   name: sppcax
   description: Sparse probabilistic principal component analysis in JAX. Commissioned
@@ -13,7 +12,6 @@
   stars: 2
   language: Python
   last_commit: '2026-03-17'
-  pinned: false
 - repo: dimarkov/aibandits
   name: aibandits
   description: Active-inference dynamic multi-armed bandits. Companion to "An empirical
@@ -21,18 +19,15 @@
   stars: 21
   language: Jupyter Notebook
   last_commit: '2025-06-25'
-  pinned: true
 - repo: dimarkov/pybefit
   name: pybefit
   description: Probabilistic inference for models of behaviour (Pyro / NumPyro).
   stars: 13
   language: Python
   last_commit: '2026-03-05'
-  pinned: true
 - repo: dimarkov/bmr4pml
   name: bmr4pml
   description: Bayesian model reduction for probabilistic machine learning.
   stars: 12
   language: Jupyter Notebook
   last_commit: '2025-07-03'
-  pinned: true

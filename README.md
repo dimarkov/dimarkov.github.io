@@ -6,14 +6,15 @@ Live at <https://di.markov.icu>.
 
 ## Stack
 
-- [Jekyll](https://jekyllrb.com/) on GitHub Pages
-- SCSS for styling
-- `_data/publications.yml` + `_data/projects.yml` as content sources
-- GitHub Actions workflow refreshes star counts weekly (uses `uv` with PEP 723 inline deps)
+- [Jekyll](https://jekyllrb.com/) on GitHub Pages (custom terminal-aesthetic layout, no external theme)
+- SCSS partials in `_sass/` compiled via `css/style.scss`
+- `_data/publications.yml` + `_data/projects.yml` as structured content sources
+- `.github/workflows/sync-stars.yml` refreshes project `stars`, `language`, and `last_commit` weekly via `uv` (PEP 723 inline deps)
 
 ## Local development
 
 ```bash
+bundle config set --local path vendor/bundle
 bundle install
 bundle exec jekyll serve --livereload
 # → http://localhost:4000
@@ -21,13 +22,13 @@ bundle exec jekyll serve --livereload
 
 ## Content updates
 
-- **New publication:** add a YAML entry to `_data/publications.yml`. Set `featured: true` to show it on the home page (currently 5 entries are featured).
-- **New / removed project:** edit `_data/projects.yml`. Manual fields are `repo`, `name`, `description`, `pinned`. Star counts auto-refresh weekly via `.github/workflows/sync-stars.yml`.
-- **New blog post:** drop a Markdown file into `_posts/` using the standard `YYYY-MM-DD-slug.markdown` convention. A `blog.md` index page is not yet wired up — add one when the first post lands.
+- **Home & consulting copy:** edit `index.md` and `consulting.md` directly (profile links live in `_config.yml`).
+- **Publications:** add or update entries in `_data/publications.yml` (kept newest-first; `publications.md` computes the total count automatically, while h-index and citation counts in its header are updated manually).
+- **Projects:** edit `_data/projects.yml`. Manual fields (`repo`, `name`, `description`) are preserved; `stars`, `language`, and `last_commit` auto-refresh weekly or on manual dispatch of `.github/workflows/sync-stars.yml`.
 
-## Star-sync script tests
+## Sync script tests
 
-The Python script that updates star counts has unit tests. Run them with `uv`:
+The Python script that refreshes GitHub project metadata has unit tests. Run them with `uv`:
 
 ```bash
 uv run .github/scripts/test_sync_stars.py

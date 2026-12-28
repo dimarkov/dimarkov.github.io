@@ -8,14 +8,13 @@ description: "Full publication list — active inference, probabilistic ML, Baye
 <p class="prompt">ls publications/ --sort=year --reverse</p>
 
 <p class="pub-meta">
-38 peer-reviewed and preprint publications · h-index 17 · 1,200+ citations.
+{{ site.data.publications.size }} peer-reviewed and preprint publications · h-index 17 · 1,200+ citations.
 Indexed on <a href="{{ site.links.scholar }}" rel="noopener">Google Scholar</a>
 and <a href="{{ site.links.orcid }}" rel="noopener">ORCID</a>.
 </p>
 
 <ul class="pub-list">
-{% assign all_pubs = site.data.publications | sort: "year" | reverse %}
-{% for pub in all_pubs %}
+{% for pub in site.data.publications %}
   <li class="pub">
     <p>
       <span class="pub-year">{{ pub.year }}</span>

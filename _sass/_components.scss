@@ -1,5 +1,5 @@
 // =========================================================================
-// Components — prompt decorations, pubs, projects, tags
+// Components — prompt decorations, pubs, projects
 // =========================================================================
 
 // --- shell prompt decoration -------------------------------------------
@@ -13,9 +13,6 @@
 .prompt::before {
   content: "dimitrije@web:~$ ";
   color: $prompt;
-}
-.prompt[data-cwd]::before {
-  content: "dimitrije@web:~/" attr(data-cwd) "$ ";
 }
 
 // --- blinking cursor ---------------------------------------------------
@@ -87,24 +84,6 @@
   color: $fg;
 }
 
-// --- tag pills (square, monospace) -------------------------------------
-.tag {
-  display: inline-block;
-  padding: 0 6px;
-  margin-right: 4px;
-  font-size: $fs-meta;
-  color: $muted;
-  border: 1px solid $dim;
-  border-radius: 0;
-}
-
-// --- horizontal rule used as section divider ---------------------------
-.rule {
-  border: none;
-  border-top: 1px dashed $divider;
-  margin: 1rem 0;
-}
-
 // --- engagements table (CV-style aligned columns) ---------------------
 .engagements {
   font-family: $font-mono;
@@ -145,4 +124,8 @@
 @media (max-width: 600px) {
   .name-row { gap: .8rem; }
   .hero-portrait { flex: 0 0 60px; width: 60px; height: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor, .hero-portrait { animation: none; }
 }

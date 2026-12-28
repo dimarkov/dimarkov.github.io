@@ -8,7 +8,7 @@ description: "Independent ML/AI researcher and consultant. Active inference, pro
 <div class="hero">
   <div class="name-row">
     <h1>Dimitrije Marković<span class="cursor"></span></h1>
-    <img src="/img/portrait-animated.svg" alt="Dimitrije Marković" class="hero-portrait">
+    <img src="/img/portrait-animated.svg" alt="Dimitrije Marković" width="70" height="70" class="hero-portrait">
   </div>
   <p class="pub-meta">independent researcher · ML/AI consultant · Dresden, DE</p>
 </div>

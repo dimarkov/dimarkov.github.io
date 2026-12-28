@@ -29,7 +29,6 @@ SAMPLE_YAML = """\
   stars: 5
   language: Python
   last_commit: "2020-01-01"
-  pinned: true
 
 - repo: owner/repo-b
   name: repo-b
@@ -37,7 +36,6 @@ SAMPLE_YAML = """\
   stars: 0
   language: ""
   last_commit: ""
-  pinned: false
 """
 
 
@@ -64,8 +62,11 @@ def test_update_projects_overwrites_stars_language_last_commit(tmp_path):
         make_api_response(stars=7,  language="Jupyter", pushed_at="2026-05-21T08:30:00Z"),
     ]
 
-    with patch("sync_stars.urlopen", side_effect=fake_responses):
-        sync_stars.update_projects(str(data_file), token="fake-token")
+    with patch("sync_stars.urlopen", side_effect=fake_responses) as mock_urlopen:
+        errors = sync_stars.update_projects(str(data_file), token="fake-token")
+
+    assert errors == 0
+    assert mock_urlopen.call_args.kwargs["timeout"] == 15
 
     result = yaml.safe_load(data_file.read_text())
     assert result[0]["stars"] == 42
@@ -77,7 +78,7 @@ def test_update_projects_overwrites_stars_language_last_commit(tmp_path):
 
 
 def test_update_projects_preserves_manual_fields(tmp_path):
-    """`description`, `name`, `repo`, `pinned` must NOT be touched."""
+    """`description`, `name`, `repo` must NOT be touched."""
     data_file = tmp_path / "projects.yml"
     data_file.write_text(SAMPLE_YAML)
 
@@ -87,18 +88,17 @@ def test_update_projects_preserves_manual_fields(tmp_path):
     ]
 
     with patch("sync_stars.urlopen", side_effect=fake_responses):
-        sync_stars.update_projects(str(data_file), token="t")
+        errors = sync_stars.update_projects(str(data_file), token="t")
 
     result = yaml.safe_load(data_file.read_text())
+    assert errors == 0
     assert result[0]["repo"] == "owner/repo-a"
     assert result[0]["name"] == "repo-a"
     assert result[0]["description"] == "First repo."
-    assert result[0]["pinned"] is True
-    assert result[1]["pinned"] is False
 
 
 def test_update_projects_handles_api_error(tmp_path):
-    """If the API call for one repo fails, the others still update."""
+    """If the API call for one repo fails, the others still update and error count is returned."""
     data_file = tmp_path / "projects.yml"
     data_file.write_text(SAMPLE_YAML)
 
@@ -108,13 +108,36 @@ def test_update_projects_handles_api_error(tmp_path):
     ]
 
     with patch("sync_stars.urlopen", side_effect=fake_responses):
-        sync_stars.update_projects(str(data_file), token="t")
+        errors = sync_stars.update_projects(str(data_file), token="t")
 
     result = yaml.safe_load(data_file.read_text())
+    assert errors == 1
     # repo-a unchanged (5 was the initial value)
     assert result[0]["stars"] == 5
     # repo-b updated
     assert result[1]["stars"] == 3
+
+
+def test_update_projects_handles_null_fields(tmp_path):
+    """GitHub returns JSON null for language or pushed_at on non-code / empty repos."""
+    data_file = tmp_path / "projects.yml"
+    data_file.write_text(SAMPLE_YAML)
+
+    fake_responses = [
+        make_api_response(stars=None, language=None, pushed_at=None),
+        make_api_response(stars=4, language=None, pushed_at="2026-06-01T09:00:00Z"),
+    ]
+
+    with patch("sync_stars.urlopen", side_effect=fake_responses):
+        errors = sync_stars.update_projects(str(data_file), token="t")
+
+    result = yaml.safe_load(data_file.read_text())
+    assert errors == 0
+    assert result[0]["stars"] == 0
+    assert result[0]["language"] == ""
+    assert result[0]["last_commit"] == ""
+    assert result[1]["language"] == ""
+    assert result[1]["last_commit"] == "2026-06-01"
 
 
 if __name__ == "__main__":
