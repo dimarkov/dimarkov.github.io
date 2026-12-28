@@ -1,0 +1,75 @@
+---
+layout: default
+---
+
+<article class="post">
+  <p class="prompt">cat blog/{{ page.slug }}.md</p>
+
+  <header class="post-header">
+    {% if page.series_label %}
+      <p class="post-kicker">{{ page.series_label }}</p>
+    {% endif %}
+    <h1>{{ page.title }}</h1>
+    <p class="pub-meta">
+      {{ page.date | date: "%Y-%m-%d" }}
+      {% if page.tags and page.tags.size > 0 %} · {{ page.tags | join: " · " }}{% endif %}
+    </p>
+  </header>
+
+  {% assign series_meta = site.data.series[page.series] %}
+  {% if series_meta %}
+  <nav class="series-box" aria-label="Series navigation">
+    <p class="series-title">Series · {{ series_meta.title }}</p>
+    <ol class="series-list" start="0">
+      {% for part in series_meta.parts %}
+        {% assign live_part = site.posts | where: "url", part.url | first %}
+        <li {% if part.url == page.url %}class="current"{% endif %}>
+          {% if part.url == page.url %}
+            <span>{{ part.short_title }}</span> <span class="here-badge">[reading]</span>
+          {% elsif live_part %}
+            <a href="{{ live_part.url }}">{{ part.short_title }}</a>
+          {% else %}
+            <span class="forthcoming">{{ part.short_title }} [forthcoming]</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </nav>
+  {% endif %}
+
+  <div class="post-content">
+    {{ content }}
+  </div>
+
+  {% if page.series %}
+    {% assign series_posts = site.posts | where: "series", page.series | sort: "series_order" %}
+    {% assign prev_post = nil %}
+    {% assign next_post = nil %}
+    {% for sp in series_posts %}
+      {% if sp.url == page.url %}
+        {% assign prev_idx = forloop.index0 | minus: 1 %}
+        {% assign next_idx = forloop.index0 | plus: 1 %}
+        {% if prev_idx >= 0 %}{% assign prev_post = series_posts[prev_idx] %}{% endif %}
+        {% if next_idx < series_posts.size %}{% assign next_post = series_posts[next_idx] %}{% endif %}
+      {% endif %}
+    {% endfor %}
+    {% if prev_post or next_post %}
+    <nav class="post-pager" aria-label="Next and previous posts">
+      <div>
+        {% if prev_post %}
+          <span class="pub-meta">← previous</span><br>
+          <a href="{{ prev_post.url }}">{{ prev_post.short_title | default: prev_post.title }}</a>
+        {% endif %}
+      </div>
+      <div class="pager-next">
+        {% if next_post %}
+          <span class="pub-meta">next →</span><br>
+          <a href="{{ next_post.url }}">{{ next_post.short_title | default: next_post.title }}</a>
+        {% endif %}
+      </div>
+    </nav>
+    {% endif %}
+  {% endif %}
+
+  <p class="post-back"><a href="/blog/">← back to ~/blog</a></p>
+</article>

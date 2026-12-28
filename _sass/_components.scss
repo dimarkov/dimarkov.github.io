@@ -129,3 +129,203 @@
 @media (prefers-reduced-motion: reduce) {
   .cursor, .hero-portrait { animation: none; }
 }
+
+// --- blog & research notes ---------------------------------------------
+.post-header {
+  margin-bottom: 1.5rem;
+}
+.post-kicker {
+  color: $cmd;
+  font-size: $fs-meta;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: .25rem;
+}
+.post-link {
+  color: $fg;
+  font-weight: 500;
+}
+.post-link:hover {
+  color: $h1-color;
+}
+
+.series-box {
+  background: $bg-soft;
+  border: 1px solid $divider;
+  border-left: 3px solid $h1-color;
+  padding: .9rem 1.1rem;
+  margin: 1.4rem 0 2rem;
+  max-width: $measure;
+}
+.series-title {
+  color: $h1-color;
+  font-size: $fs-meta;
+  font-weight: 500;
+  margin-bottom: .45rem;
+}
+.series-list {
+  margin: 0;
+  padding-left: 1.6rem;
+  font-size: $fs-meta;
+  line-height: 1.6;
+}
+.series-list .current {
+  color: $fg;
+  font-weight: 500;
+}
+.here-badge {
+  color: $cmd;
+  margin-left: .35rem;
+}
+.forthcoming {
+  color: $muted;
+}
+
+.post-content h2 {
+  margin-top: 2.4rem;
+}
+.post-content h3 {
+  color: $h1-color;
+  margin-top: 1.6rem;
+}
+.post-content blockquote {
+  margin: 1.2rem 0;
+  padding: .75rem 1rem;
+  background: $bg-soft;
+  border-left: 3px solid $prompt;
+  max-width: $measure;
+}
+.post-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+.post-content pre {
+  background: $bg-soft;
+  border: 1px solid $divider;
+  padding: .85rem 1rem;
+  overflow-x: auto;
+  max-width: 100%;
+  line-height: 1.5;
+}
+.post-content pre code {
+  padding: 0;
+  background: transparent;
+  color: $fg;
+}
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0 1.5rem;
+  font-size: $fs-meta;
+  background: $bg-soft;
+  border: 1px solid $divider;
+}
+.post-content th,
+.post-content td {
+  padding: .55rem .75rem;
+  border-bottom: 1px solid $divider;
+  text-align: left;
+  vertical-align: top;
+}
+.post-content thead th {
+  color: $h1-color;
+  border-bottom: 1px solid $muted;
+  font-weight: 500;
+}
+.post-content .table-wrap {
+  overflow-x: auto;
+  margin: 1.2rem 0 1.5rem;
+}
+.post-content .table-wrap table {
+  margin: 0;
+}
+
+.blog-fig {
+  margin: 1.6rem 0 1.8rem;
+  padding: .75rem;
+  background: $bg-soft;
+  border: 1px solid $divider;
+}
+.blog-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.blog-fig figcaption {
+  margin-top: .65rem;
+  color: $muted;
+  font-size: $fs-meta;
+  line-height: 1.55;
+  max-width: none;
+}
+.blog-fig figcaption strong {
+  color: $fg;
+}
+
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .3rem 0;
+  max-width: 100%;
+}
+
+.post-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed $divider;
+  font-size: $fs-meta;
+}
+.pager-next {
+  text-align: right;
+}
+.post-back {
+  margin-top: 1.5rem;
+  font-size: $fs-meta;
+}
+
+// Inline glossary / term hover bubble
+.term-tip {
+  position: relative;
+  display: inline-block;
+  border-bottom: 1px dotted $h1-color;
+  cursor: help;
+}
+.term-tip:hover,
+.term-tip:focus,
+.term-tip:focus-visible {
+  color: $h1-color;
+  outline: none;
+}
+.term-tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(44ch, 80vw);
+  padding: .55rem .75rem;
+  background: $bg-soft;
+  color: $fg;
+  border: 1px solid $h1-color;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .55);
+  font-size: $fs-meta;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
+  white-space: normal;
+  text-align: left;
+  z-index: 30;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .12s ease;
+}
+.term-tip:hover::after,
+.term-tip:focus::after,
+.term-tip:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}

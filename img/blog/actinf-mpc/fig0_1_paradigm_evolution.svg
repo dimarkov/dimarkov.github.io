@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 384" width="780" height="384" role="img" aria-labelledby="t d" style="font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;background:#282828">
+  <title id="t">From Open-Loop Mean-Field and Bethe Active Inference to Closed-Loop Bethe MPC</title>
+  <desc id="d">Three-panel comparison using unified POMDP notation (hidden states s_k, observations o_k, actions a_k, belief states b_k, and remaining cost-to-go J(b)): (A) Open-loop mean-field active inference severs state transitions s_1 -&gt; s_2 -&gt; s_3 while committing upfront to a fixed action sequence pi = (a_1, a_2); (B) 2018 open-loop Bethe active inference restores pairwise state transitions along the Markov chain but keeps a fixed open-loop sequence pi = (a_1, a_2) and unclamped future beliefs; (C) Closed-loop Bethe MPC starts from current belief b_1, branches on possible observations o_2 after candidate action a_1, adapts the next action a_2 to the updated belief b_2, and scores remaining steps with continuation cost-to-go J(b_2).</desc>
+  <rect x="0" y="0" width="780" height="384" fill="#282828"/>
+  <rect x="16" y="10" width="748" height="28" fill="#1d2021" stroke="#3c3836" stroke-width="1"/>
+  <circle cx="34" cy="24" r="8" fill="#282828" stroke="#83a598" stroke-width="1.6"/>
+  <text x="34.0" y="27.5" font-size="9.0" fill="#ebdbb2" text-anchor="middle" font-weight="700">s</text>
+  <text xml:space="preserve" x="48.0" y="27.5" font-size="9.4" fill="#ebdbb2" text-anchor="start" font-weight="400">Hidden state s<tspan dy="2.63" font-size="7.14">k</tspan></text>
+  <circle cx="178" cy="24" r="8" fill="#282828" stroke="#d3869b" stroke-width="1.5"/>
+  <text x="178.0" y="27.5" font-size="9.0" fill="#d3869b" text-anchor="middle" font-weight="700">o</text>
+  <text xml:space="preserve" x="192.0" y="27.5" font-size="9.4" fill="#ebdbb2" text-anchor="start" font-weight="400">Observation o<tspan dy="2.63" font-size="7.14">k</tspan></text>
+  <rect x="312" y="16" width="20" height="16" rx="3" fill="#282828" stroke="#fe8019" stroke-width="1.5"/>
+  <text x="322.0" y="27.5" font-size="9.0" fill="#fe8019" text-anchor="middle" font-weight="700">a</text>
+  <text xml:space="preserve" x="338.0" y="27.5" font-size="9.4" fill="#ebdbb2" text-anchor="start" font-weight="400">Action a<tspan dy="2.63" font-size="7.14">k</tspan></text>
+  <rect x="424" y="16" width="22" height="16" fill="#282828" stroke="#b8bb26" stroke-width="1.6"/>
+  <text x="435.0" y="27.5" font-size="9.0" fill="#b8bb26" text-anchor="middle" font-weight="700">b</text>
+  <text xml:space="preserve" x="452.0" y="27.5" font-size="9.4" fill="#ebdbb2" text-anchor="start" font-weight="400">Belief state b<tspan dy="2.63" font-size="7.14">k</tspan><tspan dy="-2.63">(s</tspan><tspan dy="2.63" font-size="7.14">k</tspan><tspan dy="-2.63">)</tspan></text>
+  <rect x="602" y="16" width="22" height="16" fill="#32302f" stroke="#fabd2f" stroke-width="1.5"/>
+  <text x="613.0" y="27.5" font-size="9.0" fill="#fabd2f" text-anchor="middle" font-weight="700">J</text>
+  <text xml:space="preserve" x="630.0" y="27.5" font-size="9.4" fill="#ebdbb2" text-anchor="start" font-weight="400">Cost-to-go J(b)</text>
+  <rect x="16" y="46" width="238" height="324" fill="#1d2021" stroke="#3c3836" stroke-width="1"/>
+  <text x="26.0" y="66.0" font-size="11.0" fill="#fabd2f" text-anchor="start" font-weight="700">(A) Open-Loop Mean-Field</text>
+  <text xml:space="preserve" x="26.0" y="81.0" font-size="9.1" fill="#a89984" text-anchor="start" font-weight="400">Fixed π = (a<tspan dy="2.55" font-size="6.92">1</tspan><tspan dy="-2.55">, a</tspan><tspan dy="2.55" font-size="6.92">2</tspan><tspan dy="-2.55">); independent q(s</tspan><tspan dy="2.55" font-size="6.92">k</tspan><tspan dy="-2.55">)</tspan></text>
+  <rect x="271" y="46" width="238" height="324" fill="#1d2021" stroke="#3c3836" stroke-width="1"/>
+  <text x="281.0" y="66.0" font-size="11.0" fill="#fabd2f" text-anchor="start" font-weight="700">(B) Open-Loop Bethe (2018)</text>
+  <text xml:space="preserve" x="281.0" y="81.0" font-size="9.1" fill="#a89984" text-anchor="start" font-weight="400">Fixed π = (a<tspan dy="2.55" font-size="6.92">1</tspan><tspan dy="-2.55">, a</tspan><tspan dy="2.55" font-size="6.92">2</tspan><tspan dy="-2.55">); pairwise q(s</tspan><tspan dy="2.55" font-size="6.92">k</tspan><tspan dy="-2.55">, s</tspan><tspan dy="2.55" font-size="6.92">k-1</tspan><tspan dy="-2.55">)</tspan></text>
+  <rect x="526" y="46" width="238" height="324" fill="#1d2021" stroke="#3c3836" stroke-width="1"/>
+  <text x="536.0" y="66.0" font-size="11.0" fill="#fabd2f" text-anchor="start" font-weight="700">(C) Closed-Loop Bethe MPC</text>
+  <text xml:space="preserve" x="536.0" y="81.0" font-size="9.1" fill="#a89984" text-anchor="start" font-weight="400">Adaptive a<tspan dy="2.55" font-size="6.92">2</tspan><tspan dy="-2.55">(b</tspan><tspan dy="2.55" font-size="6.92">2</tspan><tspan dy="-2.55">); branches on o</tspan><tspan dy="2.55" font-size="6.92">2</tspan></text>
+  <rect x="28" y="92" width="214" height="28" rx="3" fill="#32302f" stroke="#a89984" stroke-dasharray="3,2" stroke-width="1"/>
+  <text xml:space="preserve" x="36.0" y="110.0" font-size="8.8" fill="#a89984" text-anchor="start" font-weight="400">fixed π:</text>
+  <rect x="90.0" y="97" width="26" height="18" rx="3" fill="#282828" stroke="#fe8019" stroke-width="1.4"/>
+  <text xml:space="preserve" x="103.0" y="109.5" font-size="9.2" fill="#fe8019" text-anchor="middle" font-weight="700">a<tspan dy="2.58" font-size="6.99">1</tspan></text>
+  <line x1="103.0" y1="115" x2="103.0" y2="142.0" stroke="#fe8019" stroke-width="1.1" stroke-dasharray="2,2"/>
+  <rect x="160.0" y="97" width="26" height="18" rx="3" fill="#282828" stroke="#fe8019" stroke-width="1.4"/>
+  <text xml:space="preserve" x="173.0" y="109.5" font-size="9.2" fill="#fe8019" text-anchor="middle" font-weight="700">a<tspan dy="2.58" font-size="6.99">2</tspan></text>
+  <line x1="173.0" y1="115" x2="173.0" y2="142.0" stroke="#fe8019" stroke-width="1.1" stroke-dasharray="2,2"/>
+  <line x1="116.0" y1="106" x2="160.0" y2="106" stroke="#fe8019" stroke-width="1.3"/>
+  <rect x="48" y="136" width="40" height="88" fill="#32302f" stroke="#ff6b57" stroke-dasharray="4,3" stroke-width="1.3"/>
+  <circle cx="68" cy="158" r="14" fill="#282828" stroke="#83a598" stroke-width="1.6"/>
+  <text xml:space="preserve" x="68.0" y="161.5" font-size="10.0" fill="#ebdbb2" text-anchor="middle" font-weight="400">s<tspan dy="2.8" font-size="7.6">1</tspan></text>
+  <circle cx="68" cy="202" r="12" fill="#282828" stroke="#d3869b" stroke-width="1.3"/>
+  <text xml:space="preserve" x="68.0" y="205.5" font-size="9.5" fill="#d3869b" text-anchor="middle" font-weight="400">o<tspan dy="2.66" font-size="7.22">1</tspan></text>
+  <line x1="68" y1="172" x2="68" y2="190" stroke="#d3869b" stroke-width="1.2"/>
+  <rect x="118" y="136" width="40" height="88" fill="#32302f" stroke="#ff6b57" stroke-dasharray="4,3" stroke-width="1.3"/>
+  <circle cx="138" cy="158" r="14" fill="#282828" stroke="#83a598" stroke-width="1.6"/>
+  <text xml:space="preserve" x="138.0" y="161.5" font-size="10.0" fill="#ebdbb2" text-anchor="middle" font-weight="400">s<tspan dy="2.8" font-size="7.6">2</tspan></text>
+  <circle cx="138" cy="202" r="12" fill="#282828" stroke="#d3869b" stroke-width="1.3"/>
+  <text xml:space="preserve" x="138.0" y="205.5" font-size="9.5" fill="#d3869b" text-anchor="middle" font-weight="400">o<tspan dy="2.66" font-size="7.22">2</tspan></text>
+  <line x1="138" y1="172" x2="138" y2="190" stroke="#d3869b" stroke-width="1.2"/>
+  <rect x="188" y="136" width="40" height="88" fill="#32302f" stroke="#ff6b57" stroke-dasharray="4,3" stroke-width="1.3"/>
+  <circle cx="208" cy="158" r="14" fill="#282828" stroke="#83a598" stroke-width="1.6"/>
+  <text xml:space="preserve" x="208.0" y="161.5" font-size="10.0" fill="#ebdbb2" text-anchor="middle" font-weight="400">s<tspan dy="2.8" font-size="7.6">3</tspan></text>
+  <circle cx="208" cy="202" r="12" fill="#282828" stroke="#d3869b" stroke-width="1.3"/>
+  <text xml:space="preserve" x="208.0" y="205.5" font-size="9.5" fill="#d3869b" text-anchor="middle" font-weight="400">o<tspan dy="2.66" font-size="7.22">3</tspan></text>
+  <line x1="208" y1="172" x2="208" y2="190" stroke="#d3869b" stroke-width="1.2"/>
+  <line x1="82" y1="158" x2="124" y2="158" stroke="#a89984" stroke-dasharray="2,3" stroke-width="1.2"/>
+  <text x="103.0" y="155.0" font-size="12.5" fill="#ff6b57" text-anchor="middle" font-weight="700">×</text>
+  <line x1="152" y1="158" x2="194" y2="158" stroke="#a89984" stroke-dasharray="2,3" stroke-width="1.2"/>
+  <text x="173.0" y="155.0" font-size="12.5" fill="#ff6b57" text-anchor="middle" font-weight="700">×</text>
+  <text x="28.0" y="246.0" font-size="9.5" fill="#ebdbb2" text-anchor="start" font-weight="700">Independent time slices:</text>
+  <text xml:space="preserve" x="28.0" y="266.0" font-size="9.1" fill="#ff6b57" text-anchor="start" font-weight="400">− Cuts s<tspan dy="2.55" font-size="6.92">k-1</tspan><tspan dy="-2.55"> → s</tspan><tspan dy="2.55" font-size="6.92">k</tspan><tspan dy="-2.55"> transitions</tspan></text>
+  <text x="28.0" y="282.0" font-size="8.9" fill="#a89984" text-anchor="start" font-weight="400">  (hallucinates impossible jumps)</text>
+  <text xml:space="preserve" x="28.0" y="301.0" font-size="9.1" fill="#ff6b57" text-anchor="start" font-weight="400">− Fixed open-loop script π</text>
+  <text x="28.0" y="320.0" font-size="9.1" fill="#fe8019" text-anchor="start" font-weight="400">− Patched via ad-hoc EFE bonuses:</text>
+  <text x="28.0" y="336.0" font-size="8.9" fill="#fe8019" text-anchor="start" font-weight="400">  Shannon novelty &amp; ambiguity</text>
+  <text xml:space="preserve" x="28.0" y="357.0" font-size="9.1" fill="#a89984" text-anchor="start" font-weight="700">Open-loop sequences: |A|<tspan dy="-3.09" font-size="6.92">T</tspan></text>
+  <rect x="283" y="92" width="214" height="28" rx="3" fill="#32302f" stroke="#a89984" stroke-dasharray="3,2" stroke-width="1"/>
+  <text xml:space="preserve" x="291.0" y="110.0" font-size="8.8" fill="#a89984" text-anchor="start" font-weight="400">fixed π:</text>
+  <rect x="345.0" y="97" width="26" height="18" rx="3" fill="#282828" stroke="#fe8019" stroke-width="1.4"/>
+  <text xml:space="preserve" x="358.0" y="109.5" font-size="9.2" fill="#fe8019" text-anchor="middle" font-weight="700">a<tspan dy="2.58" font-size="6.99">1</tspan></text>
+  <line x1="358.0" y1="115" x2="358.0" y2="138.0" stroke="#fe8019" stroke-width="1.1" stroke-dasharray="2,2"/>
+  <rect x="415.0" y="97" width="26" height="18" rx="3" fill="#282828" stroke="#fe8019" stroke-width="1.4"/>
+  <text xml:space="preserve" x="428.0" y="109.5" font-size="9.2" fill="#fe8019" text-anchor="middle" font-weight="700">a<tspan dy="2.58" font-size="6.99">2</tspan></text>
+  <line x1="428.0" y1="115" x2="428.0" y2="138.0" stroke="#fe8019" stroke-width="1.1" stroke-dasharray="2,2"/>
+  <line x1="371.0" y1="106" x2="415.0" y2="106" stroke="#fe8019" stroke-width="1.3"/>
+  <rect x="301" y="138" width="184" height="40" fill="#32302f" stroke="#b8bb26" stroke-width="1.4"/>
+  <circle cx="323" cy="158" r="14" fill="#282828" stroke="#83a598" stroke-width="1.6"/>
+  <text xml:space="preserve" x="323.0" y="161.5" font-size="10.0" fill="#ebdbb2" text-anchor="middle" font-weight="400">s<tspan dy="2.8" font-size="7.6">1</tspan></text>
+  <circle cx="323" cy="202" r="12" fill="#282828" stroke="#d3869b" stroke-width="1.3"/>
+  <text xml:space="preserve" x="323.0" y="205.5" font-size="9.5" fill="#d3869b" text-anchor="middle" font-weight="400">o<tspan dy="2.66" font-size="7.22">1</tspan></text>
+  <line x1="323" y1="172" x2="323" y2="190" stroke="#d3869b" stroke-width="1.2"/>
+  <circle cx="393" cy="158" r="14" fill="#282828" stroke="#83a598" stroke-width="1.6"/>
+  <text xml:space="preserve" x="393.0" y="161.5" font-size="10.0" fill="#ebdbb2" text-anchor="middle" font-weight="400">s<tspan dy="2.8" font-size="7.6">2</tspan></text>
+  <circle cx="393" cy="202" r="12" fill="#282828" stroke="#d3869b" stroke-width="1.3"/>
+  <text xml:space="preserve" x="393.0" y="205.5" font-size="9.5" fill="#d3869b" text-anchor="middle" font-weight="400">o<tspan dy="2.66" font-size="7.22">2</tspan></text>
+  <line x1="393" y1="172" x2="393" y2="190" stroke="#d3869b" stroke-width="1.2"/>
+  <circle cx="463" cy="158" r="14" fill="#282828" stroke="#83a598" stroke-width="1.6"/>
+  <text xml:space="preserve" x="463.0" y="161.5" font-size="10.0" fill="#ebdbb2" text-anchor="middle" font-weight="400">s<tspan dy="2.8" font-size="7.6">3</tspan></text>
+  <circle cx="463" cy="202" r="12" fill="#282828" stroke="#d3869b" stroke-width="1.3"/>
+  <text xml:space="preserve" x="463.0" y="205.5" font-size="9.5" fill="#d3869b" text-anchor="middle" font-weight="400">o<tspan dy="2.66" font-size="7.22">3</tspan></text>
+  <line x1="463" y1="172" x2="463" y2="190" stroke="#d3869b" stroke-width="1.2"/>
+  <line x1="337" y1="154" x2="379" y2="154" stroke="#b8bb26" stroke-width="1.6"/>
+  <line x1="379" y1="162" x2="337" y2="162" stroke="#fe8019" stroke-width="1.5"/>
+  <line x1="407" y1="154" x2="449" y2="154" stroke="#b8bb26" stroke-width="1.6"/>
+  <line x1="449" y1="162" x2="407" y2="162" stroke="#fe8019" stroke-width="1.5"/>
+  <text x="283.0" y="246.0" font-size="9.5" fill="#ebdbb2" text-anchor="start" font-weight="700">Pairwise Markov chain:</text>
+  <text x="283.0" y="266.0" font-size="9.1" fill="#b8bb26" text-anchor="start" font-weight="400">+ Exact transitions (no jumps)</text>
+  <text xml:space="preserve" x="283.0" y="285.0" font-size="9.1" fill="#b8bb26" text-anchor="start" font-weight="400">+ Joint KL objective D<tspan dy="2.55" font-size="6.92">KL</tspan><tspan dy="-2.55">(q || P</tspan><tspan dy="2.55" font-size="6.92">V</tspan><tspan dy="-2.55">)</tspan></text>
+  <text x="283.0" y="304.0" font-size="9.1" fill="#ff6b57" text-anchor="start" font-weight="400">− Unclamped future q tilts dynamics</text>
+  <text xml:space="preserve" x="283.0" y="320.0" font-size="8.9" fill="#a89984" text-anchor="start" font-weight="400">  (optimistic −ln E[e<tspan dy="-3.03" font-size="6.76">−V</tspan><tspan dy="3.03">] score)</tspan></text>
+  <text xml:space="preserve" x="283.0" y="339.0" font-size="9.1" fill="#ff6b57" text-anchor="start" font-weight="400">− Fixed script π: a<tspan dy="2.55" font-size="6.92">2</tspan><tspan dy="-2.55"> ignores o</tspan><tspan dy="2.55" font-size="6.92">2</tspan></text>
+  <text xml:space="preserve" x="283.0" y="357.0" font-size="9.1" fill="#a89984" text-anchor="start" font-weight="700">Open-loop sequences: |A|<tspan dy="-3.09" font-size="6.92">T</tspan></text>
+  <rect x="534" y="148" width="28" height="24" fill="#282828" stroke="#b8bb26" stroke-width="1.7"/>
+  <text xml:space="preserve" x="548.0" y="163.5" font-size="9.8" fill="#b8bb26" text-anchor="middle" font-weight="700">b<tspan dy="2.74" font-size="7.45">1</tspan></text>
+  <line x1="562" y1="155" x2="578" y2="128" stroke="#fe8019" stroke-width="1.6"/>
+  <rect x="578" y="119" width="26" height="18" rx="3" fill="#282828" stroke="#fe8019" stroke-width="1.6"/>
+  <text xml:space="preserve" x="591.0" y="131.5" font-size="9.2" fill="#fe8019" text-anchor="middle" font-weight="700">a<tspan dy="2.58" font-size="6.99">1</tspan></text>
+  <text x="591.0" y="112.0" font-size="8.3" fill="#fabd2f" text-anchor="middle" font-weight="400">search</text>
+  <line x1="604" y1="128" x2="640" y2="105" stroke="#d3869b" stroke-width="1.4"/>
+  <text xml:space="preserve" x="620.0" y="102.0" font-size="8.4" fill="#d3869b" text-anchor="middle" font-weight="400">o<tspan dy="2.35" font-size="6.38">2</tspan><tspan dy="-5.21" font-size="6.38">(1)</tspan></text>
+  <rect x="640" y="95" width="38" height="20" fill="#282828" stroke="#b8bb26" stroke-width="1.4"/>
+  <text xml:space="preserve" x="659.0" y="108.5" font-size="8.8" fill="#b8bb26" text-anchor="middle" font-weight="400">b<tspan dy="2.46" font-size="6.69">2</tspan><tspan dy="-5.45" font-size="6.69">(1)</tspan></text>
+  <line x1="678" y1="105" x2="687" y2="105" stroke="#fe8019" stroke-width="1.3"/>
+  <rect x="687" y="96" width="36" height="18" rx="3" fill="#282828" stroke="#fe8019" stroke-width="1.3"/>
+  <text xml:space="preserve" x="705.0" y="108.5" font-size="8.6" fill="#fe8019" text-anchor="middle" font-weight="400">a<tspan dy="2.41" font-size="6.54">2</tspan><tspan dy="-5.33" font-size="6.54">(1)</tspan></text>
+  <line x1="723" y1="105" x2="732" y2="105" stroke="#fabd2f" stroke-width="1.3"/>
+  <rect x="732" y="95" width="24" height="20" fill="#32302f" stroke="#fabd2f" stroke-width="1.4"/>
+  <text x="744.0" y="108.5" font-size="9.2" fill="#fabd2f" text-anchor="middle" font-weight="700">J</text>
+  <line x1="604" y1="128" x2="640" y2="147" stroke="#d3869b" stroke-width="1.4"/>
+  <text xml:space="preserve" x="620.0" y="160.0" font-size="8.4" fill="#d3869b" text-anchor="middle" font-weight="400">o<tspan dy="2.35" font-size="6.38">2</tspan><tspan dy="-5.21" font-size="6.38">(2)</tspan></text>
+  <rect x="640" y="137" width="38" height="20" fill="#282828" stroke="#b8bb26" stroke-width="1.4"/>
+  <text xml:space="preserve" x="659.0" y="150.5" font-size="8.8" fill="#b8bb26" text-anchor="middle" font-weight="400">b<tspan dy="2.46" font-size="6.69">2</tspan><tspan dy="-5.45" font-size="6.69">(2)</tspan></text>
+  <line x1="678" y1="147" x2="687" y2="147" stroke="#fe8019" stroke-width="1.3"/>
+  <rect x="687" y="138" width="36" height="18" rx="3" fill="#282828" stroke="#fe8019" stroke-width="1.3"/>
+  <text xml:space="preserve" x="705.0" y="150.5" font-size="8.6" fill="#fe8019" text-anchor="middle" font-weight="400">a<tspan dy="2.41" font-size="6.54">2</tspan><tspan dy="-5.33" font-size="6.54">(2)</tspan></text>
+  <line x1="723" y1="147" x2="732" y2="147" stroke="#fabd2f" stroke-width="1.3"/>
+  <rect x="732" y="137" width="24" height="20" fill="#32302f" stroke="#fabd2f" stroke-width="1.4"/>
+  <text x="744.0" y="150.5" font-size="9.2" fill="#fabd2f" text-anchor="middle" font-weight="700">J</text>
+  <line x1="562" y1="166" x2="578" y2="196" stroke="#a89984" stroke-width="1.4"/>
+  <rect x="578" y="187" width="26" height="18" rx="3" fill="#282828" stroke="#a89984" stroke-width="1.3"/>
+  <text xml:space="preserve" x="591.0" y="199.5" font-size="9.0" fill="#a89984" text-anchor="middle" font-weight="400">a<tspan dy="2.52" font-size="6.84">1</tspan><tspan dy="-2.52">&#x27;</tspan></text>
+  <text x="591.0" y="215.0" font-size="8.3" fill="#a89984" text-anchor="middle" font-weight="400">guess</text>
+  <line x1="604" y1="196" x2="640" y2="196" stroke="#a89984" stroke-width="1.3"/>
+  <text x="622.0" y="192.0" font-size="7.8" fill="#a89984" text-anchor="middle" font-weight="400">no cue</text>
+  <rect x="640" y="186" width="38" height="20" fill="#282828" stroke="#a89984" stroke-width="1.2"/>
+  <text xml:space="preserve" x="659.0" y="199.5" font-size="9.0" fill="#a89984" text-anchor="middle" font-weight="400">b<tspan dy="2.52" font-size="6.84">2</tspan></text>
+  <line x1="678" y1="196" x2="687" y2="196" stroke="#a89984" stroke-width="1.2"/>
+  <rect x="687" y="187" width="36" height="18" rx="3" fill="#282828" stroke="#a89984" stroke-width="1.2"/>
+  <text xml:space="preserve" x="705.0" y="199.5" font-size="9.0" fill="#a89984" text-anchor="middle" font-weight="400">a<tspan dy="2.52" font-size="6.84">2</tspan></text>
+  <line x1="723" y1="196" x2="732" y2="196" stroke="#a89984" stroke-width="1.2"/>
+  <rect x="732" y="186" width="24" height="20" fill="#32302f" stroke="#a89984" stroke-width="1.2"/>
+  <text x="744.0" y="199.5" font-size="9.2" fill="#a89984" text-anchor="middle" font-weight="400">J</text>
+  <text x="538.0" y="246.0" font-size="9.5" fill="#ebdbb2" text-anchor="start" font-weight="700">Belief filter + conditional tree:</text>
+  <text x="538.0" y="266.0" font-size="9.1" fill="#b8bb26" text-anchor="start" font-weight="400">+ Clamped true P(s&#x27;|s,a) P(o&#x27;|s&#x27;)</text>
+  <text xml:space="preserve" x="538.0" y="285.0" font-size="9.1" fill="#b8bb26" text-anchor="start" font-weight="400">+ Branches on o<tspan dy="2.55" font-size="6.92">2</tspan><tspan dy="-2.55"> → updates b</tspan><tspan dy="2.55" font-size="6.92">2</tspan></text>
+  <text xml:space="preserve" x="538.0" y="304.0" font-size="9.1" fill="#b8bb26" text-anchor="start" font-weight="400">+ Next action a<tspan dy="2.55" font-size="6.92">2</tspan><tspan dy="-2.55"> adapts to b</tspan><tspan dy="2.55" font-size="6.92">2</tspan></text>
+  <text xml:space="preserve" x="538.0" y="323.0" font-size="9.1" fill="#fabd2f" text-anchor="start" font-weight="400">+ Resolved beliefs lower J(b<tspan dy="2.55" font-size="6.92">2</tspan><tspan dy="-2.55">)</tspan></text>
+  <text x="538.0" y="339.0" font-size="8.9" fill="#fabd2f" text-anchor="start" font-weight="400">  (exploration with 0 bonus term)</text>
+  <text xml:space="preserve" x="538.0" y="357.0" font-size="9.1" fill="#fabd2f" text-anchor="start" font-weight="700">Feedback policies: π<tspan dy="2.55" font-size="6.92">k</tspan><tspan dy="-2.55">(a</tspan><tspan dy="2.55" font-size="6.92">k</tspan><tspan dy="-2.55"> | b</tspan><tspan dy="2.55" font-size="6.92">k</tspan><tspan dy="-2.55">)</tspan></text>
+</svg>

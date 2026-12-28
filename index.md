@@ -28,7 +28,8 @@ models, and proof-of-concept demos that have supported client fund-raising.
 
 2026 · starting a company with co-founders; currently consulting for
 an early-stage startup. Open-source work on probabilistic programming in JAX
-([bllarse](https://github.com/dimarkov/bllarse),
+([bethe-mpc](https://github.com/dimarkov/bethe-mpc),
+[bllarse](https://github.com/dimarkov/bllarse),
 [sppcax](https://github.com/dimarkov/sppcax),
 [aibandits](https://github.com/dimarkov/aibandits),
 [pybefit](https://github.com/dimarkov/pybefit),

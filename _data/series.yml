@@ -1,0 +1,15 @@
+actinf-mpc:
+  title: "Active Inference as Model Predictive Control"
+  parts:
+    - order: 0
+      short_title: "Overview · From Bethe Active Inference to MPC"
+      url: "/blog/active-inference-as-mpc-overview/"
+    - order: 1
+      short_title: "Part 1 · Multi-Armed Bandits & DeGroot EVSI"
+      url: "/blog/active-inference-mpc-part-1-bandits/"
+    - order: 2
+      short_title: "Part 2 · Habits as Action-Transition Priors"
+      url: "/blog/active-inference-mpc-part-2-habits/"
+    - order: 3
+      short_title: "Part 3 · Two-Semiring Message Passing & Tractable MPC"
+      url: "/blog/active-inference-mpc-part-3-message-passing/"

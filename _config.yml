@@ -16,6 +16,7 @@ plugins:
   - jekyll-sitemap
 
 markdown: kramdown
+permalink: /blog/:title/
 sass:
   sass_dir: _sass
   style: compressed
