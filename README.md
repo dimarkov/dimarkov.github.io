@@ -25,7 +25,7 @@ bundle exec jekyll serve --livereload
 - **Home & consulting copy:** edit `index.md` and `consulting.md` directly (profile links live in `_config.yml`).
 - **Publications:** add or update entries in `_data/publications.yml` (kept newest-first; `publications.md` computes the total count automatically, while h-index and citation counts in its header are updated manually).
 - **Projects:** edit `_data/projects.yml`. Manual fields (`repo`, `name`, `description`) are preserved; `stars`, `language`, and `last_commit` auto-refresh weekly or on manual dispatch of `.github/workflows/sync-stars.yml`.
-- **Blog posts:** edit Markdown files in `_posts/` (series order lives in `_data/series.yml`). Unpublished drafts for forthcoming parts live on a local-only branch (`drafts/actinf-mpc-parts`); preview them locally by switching to that branch and running `bundle exec jekyll serve --livereload --unpublished`, and release the next part on `master` by checking out its post and figures, setting `published: true` (and updating `date:`).
+- **Blog posts:** edit Markdown files in `_posts/` (series order lives in `_data/series.yml`). Unpublished drafts for forthcoming parts live on a local-only branch (`drafts/actinf-mpc-parts`); preview them locally by switching to that branch and running `bundle exec jekyll serve --livereload --unpublished --future`, and release the next part on `master` by checking out its post and figures, setting `published: true` (and updating `date:`).
 
 ## Sync script tests
 
